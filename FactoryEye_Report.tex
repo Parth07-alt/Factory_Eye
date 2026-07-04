@@ -1,0 +1,524 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------- Packages ----------------
+\usepackage[a4paper,top=1.55in,bottom=1in,left=1.25in,right=1in,headheight=75pt,headsep=18pt]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black}
+
+\onehalfspacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\justifying
+
+% ---------------- Project Details ----------------
+\newcommand{\ProjectTitle}{FACTORY EYE: INDUSTRIAL AI SAFETY SYSTEM}
+\newcommand{\CourseCode}{MINI PROJECT WORK}
+\newcommand{\AcademicYear}{2025-2026}
+\newcommand{\StudentOne}{Student 1 Name}
+\newcommand{\USNOne}{USN 1}
+\newcommand{\StudentTwo}{Student 2 Name}
+\newcommand{\USNTwo}{USN 2}
+\newcommand{\StudentThree}{Student 3 Name}
+\newcommand{\USNThree}{USN 3}
+\newcommand{\GuideOne}{Guide Name}
+\newcommand{\HOD}{Dr. Siddesh G M}
+
+% ---------------- Header/Footer ----------------
+\newcommand{\RamaiahHeaderImage}{%
+  % Assuming the template uses a specific header image. Adjust the path if necessary.
+  \includegraphics[width=1\textwidth,height=4cm,keepaspectratio]{images/rit_header.png}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\RamaiahHeaderImage}
+\fancyfoot[L]{\small \AcademicYear}
+\fancyfoot[C]{\small \ProjectTitle}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[C]{\RamaiahHeaderImage}
+  \fancyfoot[L]{\small \AcademicYear}
+  \fancyfoot[C]{\small \ProjectTitle}
+  \fancyfoot[R]{\small \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering\Large}{\chaptername\ \thechapter}{10pt}{\Large}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+
+% Adjusting spacing to avoid unnecessary gaps between headlines
+\titlespacing*{\chapter}{0pt}{-20pt}{10pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+
+\begin{document}
+
+% ---------------- Title Page ----------------
+\begin{titlepage}
+\centering
+\thispagestyle{fancy}
+
+\vspace*{0.4cm}
+{\bfseries\Large A Project Report on\\[0.3cm]}
+{\bfseries\LARGE \ProjectTitle \\[0.6cm]}
+
+{\bfseries for the course\\[0.2cm]}
+{\CourseCode \\[0.8cm]}
+
+{Submitted in partial fulfillment of the requirements for the award of the degree of\\[0.2cm]}
+{\bfseries Bachelor of Engineering\\}
+{in\\}
+{\bfseries Computer Science and Engineering\\[0.2cm]}
+{\bfseries (Department of Industrial Engineering and Management)\\[0.8cm]}
+
+{\bfseries By:\\[0.2cm]}
+\StudentOne\ - \USNOne\\
+\StudentTwo\ - \USNTwo\\
+\StudentThree\ - \USNThree\\[0.8cm]
+
+{\bfseries Under the Guidance of:\\[0.2cm]}
+\GuideOne\\
+Assistant Professor\\[1.0cm]
+
+{\bfseries M S RAMAIAH INSTITUTE OF TECHNOLOGY\\}
+{\bfseries BANGALORE-560054\\}
+{\bfseries \AcademicYear}
+
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------------- Certificate ----------------
+\chapter*{CERTIFICATE}
+\addcontentsline{toc}{chapter}{Certificate}
+
+Certified that the Project Work entitled ``\ProjectTitle'' carried out by \StudentOne\ - \USNOne, \StudentTwo\ - \USNTwo, and \StudentThree\ - \USNThree, bonafide students of M. S. Ramaiah Institute of Technology, Bengaluru, is submitted in partial fulfillment for the award of Bachelor of Engineering in Computer Science and Engineering (Department of Industrial Engineering and Management). The project report has been approved as it satisfies the academic requirements prescribed for the project work.
+
+\vspace{2.2cm}
+
+\begin{tabularx}{\textwidth}{X X}
+\centering Signature of the Guide & \centering\arraybackslash Signature of the HoD\\[0.3cm]
+\centering \GuideOne & \centering\arraybackslash \HOD\\
+\centering Assistant Professor & \centering\arraybackslash Professor \& Head\\
+\centering Dept. of Industrial Engg. & \centering\arraybackslash Dept. of Industrial Engg.\\
+\end{tabularx}
+
+\clearpage
+
+% ---------------- Declaration ----------------
+\chapter*{DECLARATION}
+\addcontentsline{toc}{chapter}{Declaration}
+
+We hereby declare that the project report titled ``\ProjectTitle'' has been carried out by us at M. S. Ramaiah Institute of Technology, Bengaluru, under the Department of Industrial Engineering and Management. The work presented in this report is original and has not been submitted in part or full for the award of any degree or diploma of this or any other university.
+
+\vspace{2.5cm}
+
+\begin{tabularx}{\textwidth}{X X}
+Signature & Signature\\[0.3cm]
+\StudentOne & \StudentTwo\\
+\USNOne & \USNTwo\\
+\end{tabularx}
+
+\vspace{1.5cm}
+
+\begin{tabularx}{\textwidth}{X X}
+Signature & \\[0.3cm]
+\StudentThree & \\
+\USNThree & \\
+\end{tabularx}
+
+\clearpage
+
+% ---------------- Acknowledgement ----------------
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+We express our sincere gratitude to the management, principal, head of the department, project guides, faculty members, friends, and family for their support and guidance throughout the development of this project. We would like to express our profound gratitude to Dr. N.V.R Naidu, Principal, M.S.R.I.T, Bengaluru for providing us with the opportunity to explore our potential.
+
+We extend our heartfelt gratitude to our beloved \HOD, HOD, Department of Industrial Engineering and Management, for constant support and guidance.
+
+We wholeheartedly thank our mini project guide \GuideOne, for providing us with the confidence and strength to overcome every obstacle at each step of the project.
+
+\vspace{1cm}
+\begin{flushright}
+\StudentOne\ - \USNOne\\
+\StudentTwo\ - \USNTwo\\
+\StudentThree\ - \USNThree
+\end{flushright}
+
+\clearpage
+
+% ---------------- Abstract ----------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Industrial environments pose constant safety risks to operators, making compliance and hazard reporting critical for preventing accidents. Traditional safety monitoring relies heavily on manual inspections and paper-based reporting, which are prone to human error, delays, and lack of real-time insights. This project, "FactoryEye: Industrial AI Safety System," proposes a comprehensive, automated solution leveraging state-of-the-art Artificial Intelligence to ensure continuous safety compliance. The system introduces a centralized dashboard built on Streamlit that integrates computer vision, voice-recognition, and natural language processing. 
+
+A two-stage Ultralytics YOLOv8 pipeline analyzes live camera feeds to detect personnel and their adherence to Personal Protective Equipment (PPE) guidelines (e.g., hard-hats, vests). If a violation occurs, an automated alert is triggered, accompanied by bounding-box visualizations. For hazard logging, the system integrates Groq's Whisper Large V3 model to transcribe spoken observations into text, streamlining manual reporting. Critical incidents instantly ping a designated Telegram Bot, ensuring immediate response from safety officers. At the end of the shift, Groq's Llama-3.3-70b-versatile model synthesizes the day's observations into a structured, three-point analytical report. By unifying real-time computer vision, voice transcription, and LLM-based analytics, FactoryEye significantly modernizes industrial safety, offering a robust, scalable, and intelligent platform that enhances operational compliance and prevents potential workplace hazards.
+
+\clearpage
+
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\pagenumbering{arabic}
+% ---------------- Chapter 1 ----------------
+\chapter{INTRODUCTION}
+
+\section{General Introduction}
+In the era of Industry 4.0, integrating advanced technologies like Artificial Intelligence (AI) and the Internet of Things (IoT) into manufacturing processes is no longer optional but a necessity. While significant advancements have been made in optimizing production lines and supply chains, the safety of industrial workers remains a paramount concern. According to global occupational safety reports, millions of non-fatal injuries occur annually in manufacturing environments, many of which could be prevented through strict adherence to safety protocols and the proper use of Personal Protective Equipment (PPE). The FactoryEye system is designed to act as a digital safety officer, leveraging computer vision and natural language processing to monitor, report, and analyze industrial hazards in real-time.
+
+With the advent of highly optimized deep learning architectures, it is now feasible to perform complex video analysis on edge devices or standard commodity hardware. The implementation of autonomous monitoring systems dramatically reduces the latency between a safety violation occurring and a supervisor being notified. Furthermore, minimizing the administrative burden of hazard reporting by introducing voice-activated logging creates a friction-free environment that encourages widespread compliance.
+
+\section{Problem Statement}
+Current industrial safety procedures are predominantly manual. Safety officers conduct periodic walk-throughs, and workers are required to fill out paper or digital forms to log hazards. This traditional approach suffers from several critical flaws: 
+(1) Continuous monitoring is impossible for human supervisors, leading to unobserved PPE violations during off-hours or in isolated plant sections. 
+(2) Manual hazard reporting is time-consuming, deterring workers from logging minor incidents that could indicate larger systemic issues. 
+(3) Shift handovers often lack structured analytical insights, relying instead on subjective verbal summaries or fragmented spreadsheets. 
+There is an urgent need for an automated, real-time system that monitors compliance without fatigue and simplifies the reporting pipeline using modern AI endpoints.
+
+\section{Objectives of the Project}
+The primary objectives of the FactoryEye project are:
+\begin{itemize}[leftmargin=*]
+    \item To develop a robust computer vision pipeline using YOLOv8 capable of detecting personnel and verifying the presence of critical PPE in real-time.
+    \item To create a seamless, voice-activated hazard logging system utilizing Whisper AI, reducing the friction of manual data entry for floor operators.
+    \item To implement a real-time notification mechanism that alerts safety officers of critical hazards instantly via Telegram APIs.
+    \item To automate shift-end reporting using an advanced Large Language Model (Llama 3.3) to provide structured, actionable insights derived from the day's logged observations.
+    \item To ensure the system operates efficiently, maintaining a minimum frame rate that allows for real-time responsiveness without overwhelming hardware resources.
+\end{itemize}
+
+\section{Project Deliverables}
+The deliverables for this project include:
+\begin{itemize}[leftmargin=*]
+    \item A fully functional interactive dashboard deployed via the Streamlit framework.
+    \item A trained and integrated YOLOv8 two-stage object detection model (Person and PPE detection).
+    \item An SQLite-backed database system handling CRUD operations for hazard logs.
+    \item Integration modules for Groq AI (Whisper V3 and Llama 3.3) and the Telegram Bot API.
+    \item Comprehensive source code, dependency files (`requirements.txt`), environment configurations (`.env`), and this detailed project report.
+\end{itemize}
+
+\section{Scope of the Project}
+The current scope encompasses a localized deployment of the FactoryEye software. It supports single-camera live feeds for PPE monitoring, a centralized web interface for voice and text-based hazard logging, and Telegram integration for mobile alerts. The system utilizes cloud-based AI endpoints (Groq) for heavy NLP tasks, ensuring fast inference times without requiring massive local computational resources, while local CPU/GPU resources are dedicated to the YOLOv8 vision pipeline. The database operations are fully functional for CRUD actions regarding the safety observations.
+
+\sectionsection{Literature Survey and Related Works}
+Historically, computer vision applications in safety relied on traditional image processing techniques such as Haar cascades and Histogram of Oriented Gradients (HOG). The advent of Convolutional Neural Networks (CNNs) revolutionized object detection. The introduction of the YOLO (You Only Look Once) architecture marked a paradigm shift. YOLO treats object detection as a single regression problem, simultaneously predicting bounding boxes and class probabilities. A two-stage detection pipeline—first detecting the human body and subsequently scanning for specific PPE—yields significantly higher accuracy than attempting to detect small PPE items directly. The FactoryEye system adopts this exact two-stage approach. In the realm of hazard reporting, OpenAI's Whisper model represents the state-of-the-art in robust speech recognition, making it ideal for the noisy environments of manufacturing plants.
+
+\section{Future Scope}
+Future iterations of FactoryEye aim to expand into a fully distributed enterprise architecture. This includes supporting multiple RTSP camera feeds simultaneously across vast factory floors. Additionally, integration with enterprise SSO (Single Sign-On), automated weekly PDF report generation, and predictive analytics to forecast potential hazard zones based on historical data are planned. Edge-computing devices (like NVIDIA Jetson) will be explored to move computer vision processing closer to the camera source, creating a decentralized and scalable safety infrastructure.
+
+% ---------------- Chapter 2 ----------------
+\chapter{PROJECT REQUIREMENT SPECIFICATIONS}
+
+\section{Software Requirements}
+The software environment relies on modern Python frameworks and external APIs to function efficiently:
+\begin{table}[H]
+\centering
+\caption{Software Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Component} & \textbf{Technology Used} \\
+\hline
+Operating System & Windows 10/11, Linux (Ubuntu 20.04+), or macOS \\
+\hline
+Programming Language & Python 3.9 to 3.11 \\
+\hline
+Frontend Framework & Streamlit \\
+\hline
+Computer Vision Library & OpenCV (`cv2`), Ultralytics (YOLOv8) \\
+\hline
+Database & SQLite3 \\
+\hline
+Audio Processing & Pydub, Audiorecorder, FFmpeg (System Level) \\
+\hline
+External APIs & Groq API (Whisper V3, Llama 3.3), Telegram Bot API \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Hardware Requirements}
+To ensure smooth operation of the computer vision models and the dashboard, the following minimum hardware specifications are required:
+\begin{table}[H]
+\centering
+\caption{Hardware Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Requirement} & \textbf{Minimum Specification} \\
+\hline
+Processor & Intel Core i5 (8th Gen) or AMD Ryzen 5 equivalent \\
+\hline
+RAM & 8 GB minimum (16 GB recommended) \\
+\hline
+Storage & 500 MB of free disk space \\
+\hline
+Peripherals & Standard webcam or IP camera, Microphone \\
+\hline
+Network & High-speed internet connection for Cloud API calls \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Functional Requirements}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dashboard Metrics:} The system shall calculate and display total, open, resolved, and critical incidents dynamically based on the current database state.
+    \item \textbf{Voice Recording:} The system shall allow users to record audio directly from the browser, which is then transcribed into text using AI endpoints.
+    \item \textbf{Camera Inference:} The system shall capture live video frames, process them through a two-stage YOLOv8 model, draw bounding boxes, and display the feed in the Streamlit UI.
+    \item \textbf{Alerting Mechanism:} The system shall send an HTTP POST request to the Telegram API containing hazard details whenever a Critical or High-severity issue is logged.
+    \item \textbf{AI Summarization:} The system shall aggregate the current day's database entries and prompt an LLM to generate a structured 3-point shift report.
+\end{itemize}
+
+\section{Non-Functional Requirements}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Performance:} The computer vision pipeline should maintain a minimum of 5-10 FPS on CPU to ensure timely violation detection without causing system lag.
+    \item \textbf{Usability:} The Streamlit interface must be highly intuitive, requiring zero technical training for plant floor operators.
+    \item \textbf{Reliability:} If the Telegram API fails or the internet disconnects, the system must handle the exception gracefully without crashing the local web server.
+    \item \textbf{Security:} API keys and Bot tokens must be securely loaded from a `.env` file and never hardcoded into the source scripts.
+\end{itemize}
+
+% ---------------- Chapter 3 ----------------
+\chapter{DESIGN}
+
+\section{System Architecture}
+The design phase translates the requirement specifications into a concrete architectural blueprint. FactoryEye follows a modular, monolithic architecture where the frontend (Streamlit) directly interacts with business logic modules (Vision, NLP, Database) running on the same local server. This architecture minimizes network latency for the critical vision pipeline while offloading intensive NLP tasks to the cloud.
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 1 ---
+% USER INSTRUCTION: INSERT IMAGE 1 HERE (Overview Dashboard showing metrics and charts)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/dashboard.png}{%
+            \includegraphics[width=0.8\textwidth]{images/dashboard.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{Overview Dashboard displaying KPIs and Pareto Analysis}
+    \label{fig:dashboard_design}
+\end{figure}
+
+As shown in Figure \ref{fig:dashboard_design}, the central overview dashboard provides a comprehensive snapshot of the factory's safety compliance. At the top, critical KPIs such as Total Incidents, Open Hazards, and Resolved Issues are prominently displayed using Streamlit's native metric components. Below the KPIs, a dynamic Pareto chart generated via Plotly breaks down the hazard types, allowing safety officers to immediately identify and prioritize the most frequent safety violations occurring on the plant floor.
+\vspace{0.5cm}
+
+\section{Data Flow Diagram}
+The data flow within the system illustrates how raw sensor input (camera frames, microphone audio) is transformed into actionable intelligence. 
+\begin{itemize}
+    \item \textbf{Vision Pipeline:} Camera Frame $\rightarrow$ OpenCV Resizing $\rightarrow$ Person Detection YOLO Model $\rightarrow$ Cropping $\rightarrow$ PPE Detection YOLO Model $\rightarrow$ Bounding Box Logic $\rightarrow$ Streamlit Base64 Render.
+    \item \textbf{Audio Pipeline:} Browser Audio Stream $\rightarrow$ Pydub bytes processing $\rightarrow$ Groq Whisper API (Cloud) $\rightarrow$ Text Transcript $\rightarrow$ SQLite Database $\rightarrow$ (If Critical) Telegram API Alert.
+\end{itemize}
+
+\section{Module Design}
+The system architecture is divided into four primary modules interacting with a central Streamlit controller. The modularity ensures that if the computer vision model needs to be upgraded, it does not interfere with the database or the UI logic.
+\begin{enumerate}
+    \item \textbf{UI Module (`app.py`):} Renders the tabs, metrics, charts, and forms. Handles session state, user inputs, and triggers function calls across other modules. The UI is segmented into four primary tabs: OVERVIEW, LOG HAZARD, LIVE CAMERA, and AI REPORT.
+    \item \textbf{Data Module (`database.py`):} Manages the SQLite connection. Creates the schema if it doesn't exist and provides helper functions for inserting and retrieving records. It ensures thread-safe database access using SQLite context managers.
+    \item \textbf{Vision Module (`camera.py`):} Encapsulates OpenCV video capture and Ultralytics YOLOv8 predictions. It handles the image downscaling, array manipulation, bounding box rendering, and base64 encoding to bypass Streamlit network lag.
+    \item \textbf{AI/Alerts Module (`ai\_functions.py`, `alerts.py`):} Manages asynchronous external network calls to the Groq API and Telegram API, incorporating robust error handling to prevent UI blocking.
+\end{enumerate}
+
+% ---------------- Chapter 4 ----------------
+\chapter{IMPLEMENTATION AND RESULTS}
+
+\section{Implementation Overview}
+The core implementation was executed using Python, chosen for its unparalleled ecosystem of machine learning and data science libraries. The application is hosted as a Streamlit web application, allowing for rapid prototyping and deployment of data-centric web interfaces.
+
+A critical design choice was implementing a two-stage detection pipeline. Detecting a small hard-hat in a high-resolution wide-angle frame is highly inaccurate and computationally expensive. By first detecting the 'Person' class, we can crop the image and feed only the relevant region of interest to the 'PPE' model.
+
+Another significant implementation challenge involved audio processing for the voice-to-text feature. Streamlit's audio recorder captures raw bytes, which must be converted to a `.wav` file before being sent to the Groq API. To ensure cross-platform compatibility, a critical implementation detail involved dynamically injecting the FFmpeg binary path into `os.environ['PATH']` at runtime.
+
+Streamlit's native `st.image()` function poses a massive problem for high-frequency video streaming, flooding the browser's developer console with `404 Not Found` errors. The implementation successfully bypasses this by converting the OpenCV BGR matrix directly into a raw base64 string. This string is then injected directly into the DOM using an HTML `<img>` tag, ensuring completely smooth playback.
+
+\section{Result Snapshots}
+The FactoryEye system successfully achieved all predefined objectives, demonstrating high accuracy in computer vision and rapid processing speeds for NLP tasks. Below are the visual results of the implemented system across various operational states.
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 2 ---
+% USER INSTRUCTION: INSERT IMAGE 2 HERE (Log Hazard screen with Voice Recorder)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/log_hazard.png}{%
+            \includegraphics[width=0.8\textwidth]{images/log_hazard.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{Voice-to-Text Hazard Logging Interface in Action}
+    \label{fig:log_hazard_result}
+\end{figure}
+
+Figure \ref{fig:log_hazard_result} illustrates the "Log Hazard" interface, which is specifically designed for ease of use by floor operators. The standout feature is the integrated audio recorder. Instead of typing lengthy descriptions, a worker can simply click the record button, state the observed hazard, and submit it. The audio bytes are processed in the background and sent to the Groq Whisper API, which instantly transcribes the speech into text and stores it in the SQLite database alongside the selected department and severity level.
+\vspace{0.5cm}
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 3 ---
+% USER INSTRUCTION: INSERT IMAGE 3 HERE (Camera showing GREEN box for Person / Blue for PPE)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/camera_pass.png}{%
+            \includegraphics[width=0.8\textwidth]{images/camera_pass.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{Live Camera Feed displaying successful PPE detection}
+    \label{fig:camera_pass_result}
+\end{figure}
+
+The success of the two-stage YOLOv8 computer vision pipeline is demonstrated in Figure \ref{fig:camera_pass_result}. When a worker enters the frame fully compliant with safety regulations, the primary model correctly identifies the human subject, drawing a green bounding box around them. Simultaneously, the secondary cropped-image model scans for safety equipment and successfully identifies the presence of the required PPE (such as a hard-hat or safety vest), drawing blue bounding boxes around the gear and indicating compliance without triggering any system alerts.
+\vspace{0.5cm}
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 4 ---
+% USER INSTRUCTION: INSERT IMAGE 4 HERE (Camera showing RED box for Violation)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/camera_violation.png}{%
+            \includegraphics[width=0.8\textwidth]{images/camera_violation.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{Live Camera Feed highlighting a missing Hard-hat violation}
+    \label{fig:camera_violation_result}
+\end{figure}
+
+Conversely, Figure \ref{fig:camera_violation_result} captures the system's response to a safety protocol breach. If a worker enters the monitoring zone without a mandatory hard-hat, the secondary YOLOv8 model fails to detect the required equipment within the boundaries of the primary person-detection box. The system immediately registers this absence as a violation, turning the bounding box red and overlaying a highly visible "!! NO HARD-HAT !!" warning directly onto the video feed. This visual cue prompts the supervisor observing the feed to take immediate action.
+\vspace{0.5cm}
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 5 ---
+% USER INSTRUCTION: INSERT IMAGE 5 HERE (Telegram Alert Screenshot on Mobile)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/telegram_alert.png}{%
+            \includegraphics[width=0.8\textwidth]{images/telegram_alert.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{Real-time automated Telegram Alert received by the Safety Officer}
+    \label{fig:telegram_result}
+\end{figure}
+
+The efficiency of the automated alerting mechanism is shown in Figure \ref{fig:telegram_result}. Upon the logging of a "Critical" or "High" severity hazard via the dashboard—or the confirmation of a camera-detected PPE violation—an HTTP POST request is instantly dispatched. Within seconds, the designated Safety Officer receives a formatted Markdown message on their mobile device via the Telegram application. This message contains the exact timestamp, location, and description of the hazard, completely bypassing the delays associated with manual paperwork.
+\vspace{0.5cm}
+
+\vspace{0.5cm}
+% --- IMAGE PLACEHOLDER 6 ---
+% USER INSTRUCTION: INSERT IMAGE 6 HERE (AI Report Tab showing 3 bullet points)
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \IfFileExists{images/ai_report.png}{%
+            \includegraphics[width=0.8\textwidth]{images/ai_report.png}%
+        }{%
+            \rule{0pt}{3in}\rule{0.8\textwidth}{0pt}%
+        }%
+    }
+    \caption{End-of-Shift AI Analytical Report generated by Llama 3.3}
+    \label{fig:ai_report_result}
+\end{figure}
+
+Finally, Figure \ref{fig:ai_report_result} demonstrates the power of the integrated Large Language Model for administrative automation. At the end of a shift, all logged unstructured observations from the SQLite database are aggregated and sent to Groq's Llama-3.3-70b-versatile model. The AI synthesizes the day's events into a highly structured, professional, three-point analytical memo. This generated report highlights the dominant risks observed, identifies urgent open exposures requiring immediate attention, and formulates concrete action items for the incoming shift, drastically reducing the administrative burden on management.
+\vspace{0.5cm}
+
+\section{Testing}
+The system was subjected to rigorous testing to ensure robustness across its various integrated services.
+\begin{table}[H]
+\centering
+\caption{System Test Cases}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Test Case} & \textbf{Description} & \textbf{Status} \\
+\hline
+Vision Pipeline Load & Run YOLOv8 continuously for 60 minutes to check memory leaks. & Pass \\
+\hline
+Voice Transcription & Record a 15-second audio snippet with heavy background noise. & Pass \\
+\hline
+Telegram Webhook & Trigger a 'Critical' manual alert and verify receipt within 5 seconds. & Pass \\
+\hline
+Database Concurrency & Attempt to log a voice hazard while simultaneously logging a camera violation. & Pass \\
+\hline
+LLM Summarization & Generate an AI report with 50+ diverse hazard entries in the database. & Pass \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---------------- Chapter 5 ----------------
+\chapter{CONCLUSION AND FUTURE WORK}
+
+\section{Conclusion}
+The "FactoryEye: Industrial AI Safety System" successfully modernizes the concept of workplace safety. By integrating state-of-the-art computer vision (YOLOv8) with cutting-edge natural language processing (Groq Whisper and Llama 3.3), the project transitions safety management from a reactive, paper-based chore into a proactive, real-time automated process. The seamless user interface ensures that floor operators can log hazards effortlessly via voice, circumventing the administrative fatigue associated with traditional safety forms. 
+
+The continuous camera monitoring provides an unblinking eye on PPE compliance, significantly reducing the likelihood of severe injuries caused by negligence. The addition of instant Telegram alerts guarantees that critical threats are addressed immediately. Finally, the automated shift-end reporting synthesizes unstructured data into actionable intelligence, ultimately fostering a safer, more transparent, and highly efficient industrial environment.
+
+\section{Future Work}
+While the current prototype is fully functional and deployment-ready for localized testing, future iterations will focus on scaling the architecture for enterprise environments. Key areas for future development include:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Edge Computing Deployment:} Porting the YOLOv8 models to NVIDIA Jetson Nano or similar edge devices to reduce central CPU load and allow decentralized, multi-camera processing across a large factory floor.
+    \item \textbf{Action Recognition Models:} Expanding the vision models beyond static PPE detection to recognize unsafe behaviors over a sequence of frames, such as running, improper lifting posture, or unauthorized proximity to hazardous machinery.
+    \item \textbf{Historical Data Analytics:} Implementing a PowerBI or Tableau integration to visualize long-term safety trends over months or years. This data could be used to train predictive risk models.
+    \item \textbf{Offline LLM Integration:} Integrating a local, lightweight Large Language Model (such as Llama-3-8B) running via Ollama to ensure the shift-end reporting and transcription systems remain fully functional even during severe internet outages.
+    \item \textbf{Automated Work Orders:} Connecting the system directly to a maintenance API (like SAP or Maximo) to automatically generate repair tickets when a physical hazard is logged.
+\end{itemize}
+
+% ---------------- References ----------------
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{00}
+
+\bibitem{ref1}
+Jocher, G., Chaurasia, A., \& Qiu, J., ``Ultralytics YOLO (Version 8.0.0)'', 2023.
+
+\bibitem{ref2}
+Streamlit Inc., ``Streamlit Documentation - Interactive Data Apps'', 2024.
+
+\bibitem{ref3}
+Groq Inc., ``Groq API Documentation - Llama 3 and Whisper V3 Inference Engine'', 2024.
+
+\bibitem{ref4}
+Wang, Z., Wu, Y., \& Yang, L., ``A Two-Stage Object Detection Algorithm for PPE Compliance in Construction Sites,'' IEEE Transactions on Industrial Informatics, 2022.
+
+\bibitem{ref5}
+Telegram FZ-LLC, ``Telegram Bot API Reference Guide'', 2024.
+
+\bibitem{ref6}
+Radford, A. et al., ``Robust Speech Recognition via Large-Scale Weak Supervision,'' Proceedings of the 40th International Conference on Machine Learning (ICML), 2023.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,13 @@
+streamlit>=1.31.0
+sqlalchemy>=2.0.25
+psycopg2-binary>=2.9.9
+ultralytics>=8.1.0
+opencv-python>=4.9.0.80
+Pillow>=10.2.0
+pandas>=2.1.5
+plotly>=5.18.0
+python-dotenv>=1.0.1
+streamlit-audiorecorder>=0.0.3
+groq>=0.4.2
+requests>=2.31.0
+audioop-lts>=0.2.2

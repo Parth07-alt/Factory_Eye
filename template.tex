@@ -1,0 +1,298 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------- Packages ----------------
+\usepackage[a4paper,top=1.55in,bottom=1in,left=1.25in,right=1in,headheight=75pt,headsep=18pt]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{booktabs}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black}
+
+\onehalfspacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\justifying
+
+% ---------------- Project Details ----------------
+\newcommand{\ProjectTitle}{[ENTER PROJECT TITLE HERE]}
+\newcommand{\CourseCode}{23CIE643/23CYE643 - PROJECT WORK}
+\newcommand{\AcademicYear}{2025-2026}
+\newcommand{\StudentOne}{[NAME 1]}
+\newcommand{\USNOne}{[USN 1]}
+\newcommand{\StudentTwo}{[NAME 2]}
+\newcommand{\USNTwo}{[USN 2]}
+\newcommand{\StudentThree}{[NAME 3]}
+\newcommand{\USNThree}{[USN 3]}
+\newcommand{\GuideOne}{Mr. Subash N}
+\newcommand{\GuideTwo}{Dr. Sajini G}
+\newcommand{\HOD}{Dr. Siddesh G M}
+
+% ---------------- Header/Footer ----------------
+\newcommand{\RamaiahHeaderImage}{%
+  \includegraphics[width=1\textwidth,height=4cm,keepaspectratio]{images/rit_header.png}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\RamaiahHeaderImage}
+\fancyfoot[L]{\small \AcademicYear}
+\fancyfoot[C]{\small \ProjectTitle}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[C]{\RamaiahHeaderImage}
+  \fancyfoot[L]{\small \AcademicYear}
+  \fancyfoot[C]{\small \ProjectTitle}
+  \fancyfoot[R]{\small \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering\Large}{\chaptername\ \thechapter}{10pt}{\Large}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+% ---------------- Title Page ----------------
+\begin{titlepage}
+\centering
+\thispagestyle{fancy}
+
+\vspace*{0.4cm}
+{\bfseries\Large A Project Report on\\[0.3cm]}
+{\bfseries\LARGE \ProjectTitle \\[0.6cm]}
+
+{\bfseries for the course\\[0.2cm]}
+{\CourseCode \\[0.8cm]}
+
+{Submitted in partial fulfillment of the requirements for the award of the degree of\\[0.2cm]}
+{\bfseries Bachelor of Engineering\\}
+{in\\}
+{\bfseries Computer Science and Engineering (AI\&ML) and Cyber Security\\[0.8cm]}
+
+{\bfseries By:\\[0.2cm]}
+\StudentOne\ - \USNOne\\
+\StudentTwo\ - \USNTwo\\
+\StudentThree\ - \USNThree\\[0.8cm]
+
+{\bfseries Under the Guidance of:\\[0.2cm]}
+\GuideOne\\
+Assistant Professor\\[1.0cm]
+
+{\bfseries M S RAMAIAH INSTITUTE OF TECHNOLOGY\\}
+{\bfseries BANGALORE-560054\\}
+{\bfseries \AcademicYear}
+
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------------- Certificate ----------------
+\chapter*{CERTIFICATE}
+\addcontentsline{toc}{chapter}{Certificate}
+
+Certified that the Project Work entitled ``\ProjectTitle'' carried out by \StudentOne\ - \USNOne, \StudentTwo\ - \USNTwo, and \StudentThree\ - \USNThree, bonafide students of M. S. Ramaiah Institute of Technology, Bengaluru, is submitted in partial fulfillment for the award of Bachelor of Engineering in Computer Science and Engineering. The project report has been approved as it satisfies the academic requirements prescribed for the project work.
+
+\vspace{2.2cm}
+
+\begin{tabularx}{\textwidth}{X X}
+\centering Signature of the Guide & \centering\arraybackslash Signature of the HoD\\[0.3cm]
+\centering \GuideOne & \centering\arraybackslash \HOD\\
+\centering Assistant Professor & \centering\arraybackslash Professor \& Head\\
+\end{tabularx}
+
+\clearpage
+
+% ---------------- Declaration ----------------
+\chapter*{DECLARATION}
+\addcontentsline{toc}{chapter}{Declaration}
+
+We hereby declare that the project report titled ``\ProjectTitle'' has been carried out by us at M. S. Ramaiah Institute of Technology, Bengaluru. The work presented in this report is original and has not been submitted in part or full for the award of any degree or diploma.
+
+\vspace{2.5cm}
+
+\begin{tabularx}{\textwidth}{X X}
+Signature & Signature\\[0.3cm]
+\StudentOne & \StudentTwo\\
+\USNOne & \USNTwo\\
+\end{tabularx}
+
+\clearpage
+
+% ---------------- Acknowledgement ----------------
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+We express our sincere gratitude to the management, principal, head of the department, project guides, faculty members, friends, and family for their support and guidance throughout the development of this project.
+
+\vspace{1cm}
+\begin{flushright}
+\StudentOne\ - \USNOne\\
+\StudentTwo\ - \USNTwo\\
+\StudentThree\ - \USNThree
+\end{flushright}
+
+\clearpage
+
+% ---------------- Abstract ----------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+[Insert Abstract text here. Provide a brief overview of the problem, the methodology used, the key results obtained, and the conclusions drawn.]
+
+\clearpage
+
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\pagenumbering{arabic}
+% ---------------- Chapter 1 ----------------
+\chapter{INTRODUCTION}
+
+\section{General Introduction}
+[Enter general introduction here.]
+
+\section{Problem Statement}
+[Define the problem your project aims to solve.]
+
+\section{Objectives of the Project}
+\begin{itemize}[leftmargin=*]
+    \item [Objective 1]
+    \item [Objective 2]
+\end{itemize}
+
+\section{Project Deliverables}
+\begin{itemize}[leftmargin=*]
+    \item [Deliverable 1]
+    \item [Deliverable 2]
+\end{itemize}
+
+\section{Scope of the Project}
+[Describe the current scope.]
+
+\section{Future Scope}
+[Describe potential future enhancements.]
+
+% ---------------- Chapter 2 ----------------
+\chapter{PROJECT REQUIREMENT SPECIFICATIONS}
+
+\section{Software Requirements}
+\begin{table}[H]
+\centering
+\caption{Software Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Component} & \textbf{Technology Used} \\
+\hline
+[Type] & [Technology] \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Hardware Requirements}
+\begin{table}[H]
+\centering
+\caption{Hardware Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Requirement} & \textbf{Minimum Specification} \\
+\hline
+[Hardware Component] & [Specification] \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Functional Requirements}
+\begin{itemize}[leftmargin=*]
+    \item [Requirement 1]
+\end{itemize}
+
+\section{Non-Functional Requirements}
+\begin{itemize}[leftmargin=*]
+    \item [Requirement 1]
+\end{itemize}
+
+% ---------------- Chapter 3 ----------------
+\chapter{DESIGN}
+
+\section{System Architecture}
+[Describe architecture here.]
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.90\textwidth]{images/system_architecture.png}
+    \caption{System Architecture Diagram}
+    \label{fig:system_architecture}
+\end{figure}
+
+\section{Module Design}
+[Describe the various modules.]
+
+% ---------------- Chapter 4 ----------------
+\chapter{IMPLEMENTATION AND RESULTS}
+
+\section{Implementation Overview}
+[Describe the implementation process.]
+
+\section{Result Snapshots}
+[Insert figures for results here.]
+
+\section{Testing}
+\begin{table}[H]
+\centering
+\caption{Test Cases}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Test Case} & \textbf{Description} & \textbf{Status} \\
+\hline
+[Case 1] & [Description] & [Result] \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ---------------- Chapter 5 ----------------
+\chapter{CONCLUSION AND FUTURE WORK}
+
+\section{Conclusion}
+[Enter conclusion summary.]
+
+\section{Future Work}
+\begin{itemize}[leftmargin=*]
+    \item [Future task 1]
+\end{itemize}
+
+% ---------------- References ----------------
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+
+\begin{thebibliography}{00}
+
+\bibitem{ref1}
+[Author], ``[Title],'' [Year].
+
+\end{thebibliography}
+
+\end{document}
